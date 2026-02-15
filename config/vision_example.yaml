@@ -1,0 +1,21 @@
+# FX Graph Optimization - Vision Model Example
+# -----------------------------------------------
+# Configuration for optimizing a vision model (e.g., ResNet).
+
+model:
+  name_or_path: "microsoft/resnet-50"
+  input_names:
+    - "pixel_values"
+  disable_trace_check: true
+
+transformations:
+  - FuseBatchNorm2dInConv2d
+
+validation:
+  enabled: true
+  num_samples: 1
+  atol: 1.0e-4
+  sample_text: null
+
+compose: false
+inplace: true

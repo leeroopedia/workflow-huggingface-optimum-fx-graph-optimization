@@ -1,0 +1,36 @@
+# FX Graph Optimization - Default Configuration
+# -----------------------------------------------
+# This file defines the default parameters for the optimization pipeline.
+
+# Model to optimize
+model:
+  name_or_path: "bert-base-uncased"
+  input_names:
+    - "input_ids"
+    - "attention_mask"
+    - "token_type_ids"
+  # Set to true for models that require it (e.g. vision models)
+  disable_trace_check: false
+
+# Transformations to apply (in order)
+# Available: MergeLinears, FuseBiasInLinear, ChangeTrueDivToMulByInverse,
+#            FuseBatchNorm2dInConv2d, FuseBatchNorm1dInLinear
+transformations:
+  - ChangeTrueDivToMulByInverse
+  - MergeLinears
+
+# Whether to validate outputs after optimization
+validation:
+  enabled: true
+  # Number of random samples to validate against
+  num_samples: 1
+  # Absolute tolerance for output comparison (only used for computation-preserving transforms)
+  atol: 1.0e-5
+  # Example input text for NLP models (ignored for vision models)
+  sample_text: "The quick brown fox jumps over the lazy dog."
+
+# Compose transformations into a single pass (more efficient)
+compose: true
+
+# Whether composed pipeline should operate in-place
+inplace: true
